@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Kaimoottil · Early Career Program · GE Aerospace Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy2: #0E2F5A;
+    --blue: #1565C0;
+    --sky: #2196F3;
+    --sky-dim: #1A4D8C;
+    --light-blue: #BBDEFB;
+    --bg: #F4F7FB;
+    --bg2: #EBF1FA;
+    --surface: #FFFFFF;
+    --border: #C5D5E8;
+    --text: #1A2332;
+    --text-dim: #5A6E88;
+    --white: #FFFFFF;
+    --accent: #E8F0FE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ─── HERO SECTION BG ─── */
+  .hero-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 50%, #0a1e3d 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+  /* Engine ring decoration */
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 2px solid rgba(33,150,243,0.15);
+    box-shadow:
+      0 0 0 40px rgba(33,150,243,0.04),
+      0 0 0 80px rgba(33,150,243,0.03),
+      0 0 0 120px rgba(33,150,243,0.02);
+    pointer-events: none;
+  }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,37,69,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(33,150,243,0.2);
+    padding: 14px 0;
+  }
+  nav .inner {
+    max-width: 940px; margin: 0 auto; padding: 0 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--sky); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky); }
+
+  /* ─── HERO ─── */
+  .hero-section .wrap { padding-top: 100px; padding-bottom: 90px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(33,150,243,0.15);
+    border: 1px solid rgba(33,150,243,0.3);
+    color: var(--light-blue);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: '✈';
+    font-size: 13px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 84px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 10px;
+  }
+
+  .hero-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--sky);
+    margin-bottom: 28px;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    color: rgba(255,255,255,0.72);
+    font-size: 15.5px;
+    line-height: 1.75;
+    margin-bottom: 44px;
+  }
+  .hero-desc strong { color: var(--white); font-weight: 500; }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.22s;
+  }
+  .btn-primary { background: var(--sky); color: var(--white); }
+  .btn-primary:hover { background: #42A5F5; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(33,150,243,0.4); }
+  .btn-outline { background: transparent; color: var(--light-blue); border: 1px solid rgba(33,150,243,0.5); }
+  .btn-outline:hover { border-color: var(--sky); background: rgba(33,150,243,0.1); transform: translateY(-2px); }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--navy);
+    border-top: 1px solid rgba(33,150,243,0.2);
+    border-bottom: 1px solid rgba(33,150,243,0.2);
+    padding: 0;
+  }
+  .stats-bar .wrap { display: flex; }
+  .stat-cell {
+    flex: 1;
+    padding: 24px 16px;
+    text-align: center;
+    border-right: 1px solid rgba(33,150,243,0.15);
+    transition: background 0.2s;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell:hover { background: rgba(33,150,243,0.07); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--sky);
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .stat-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 72px 0; }
+
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  h2 em { font-weight: 400; color: var(--blue); }
+
+  .sub-desc {
+    color: var(--text-dim);
+    max-width: 600px;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+
+  /* ─── ECT ALIGNMENT GRID ─── */
+  .ect-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .ect-card {
+    background: var(--surface);
+    padding: 28px;
+    transition: background 0.2s;
+  }
+  .ect-card:hover { background: var(--accent); }
+  .ect-function {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 8px;
+  }
+  .ect-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .ect-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; }
+  .ect-desc strong { color: var(--text); font-weight: 500; }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-list { margin-top: 8px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-left: 3px solid var(--border);
+    padding-left: 24px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -6px; top: 5px;
+    width: 10px; height: 10px;
+    background: var(--blue);
+    border-radius: 50%;
+  }
+  .exp-item.fulltime::before { background: var(--navy); }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .exp-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .exp-meta .co { color: var(--blue); font-weight: 500; }
+  .exp-meta .type {
+    background: var(--accent);
+    color: var(--blue);
+    padding: 2px 8px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+  }
+  .exp-meta .type.ft { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .exp-buls { list-style: none; }
+  .exp-buls li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .exp-buls li::before { content: '▸'; position: absolute; left: 0; color: var(--sky); font-size: 9px; top: 7px; }
+  .exp-buls li strong { color: var(--text); font-weight: 500; }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy), var(--sky));
+  }
+  .skill-card:hover { border-color: var(--sky); transform: translateY(-3px); }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 6px;
+  }
+  .skill-name { font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 5px; }
+  .skill-items { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+
+  /* ─── PASSION BLOCK ─── */
+  .passion-block {
+    background: linear-gradient(135deg, var(--navy) 0%, #0a1e3d 100%);
+    padding: 56px;
+    position: relative;
+    overflow: hidden;
+    margin: 56px 0;
+  }
+  .passion-block::after {
+    content: '✈';
+    position: absolute;
+    right: 40px;
+    bottom: -10px;
+    font-size: 140px;
+    color: rgba(33,150,243,0.08);
+    line-height: 1;
+  }
+  .passion-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .passion-block h3 em { color: var(--sky); font-style: italic; }
+  .passion-block p {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 600px;
+  }
+  .passion-block p strong { color: var(--white); }
+
+  /* ─── CREDENTIALS ─── */
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .cred-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px;
+    transition: all 0.2s;
+  }
+  .cred-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .cred-inst {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .cred-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+  .cred-year { font-size: 12px; color: var(--text-dim); }
+
+  /* ─── GE VISION ALIGNMENT ─── */
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .vision-card {
+    background: var(--surface);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .vision-card:hover { background: var(--accent); }
+  .vision-icon { font-size: 24px; margin-bottom: 10px; }
+  .vision-title { font-weight: 600; font-size: 15px; color: var(--navy); margin-bottom: 8px; }
+  .vision-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; }
+
+  /* ─── CONTACT ─── */
+  .contact-band {
+    background: var(--navy);
+    padding: 56px 0;
+  }
+  .contact-inner {
+    max-width: 940px; margin: 0 auto; padding: 0 28px;
+    display: flex; gap: 40px; flex-wrap: wrap; align-items: center;
+    justify-content: space-between;
+  }
+  .contact-left h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .contact-left p { color: rgba(255,255,255,0.65); font-size: 14px; }
+  .contact-details { display: flex; flex-direction: column; gap: 10px; }
+  .contact-item {}
+  .contact-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 2px;
+  }
+  .contact-val { font-size: 14px; color: var(--white); }
+  .contact-val a { color: var(--sky); text-decoration: none; }
+
+  footer {
+    background: #060e1a;
+    padding: 20px 0;
+    text-align: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+  }
+  footer span { color: var(--sky); }
+
+  @media (max-width: 700px) {
+    .ect-grid, .skills-grid, .cred-grid, .vision-grid { grid-template-columns: 1fr; }
+    .stats-bar .wrap { flex-wrap: wrap; }
+    .stat-cell { min-width: 50%; border-bottom: 1px solid rgba(33,150,243,0.15); }
+    .nav-links { display: none; }
+    .passion-block { padding: 36px 24px; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-section .wrap > * { animation: fadeUp 0.6s ease both; }
+  .hero-section .wrap > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-section .wrap > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-section .wrap > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-section .wrap > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-section .wrap > *:nth-child(5) { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="nav-logo">George <span>Kaimoottil</span></div>
+    <div class="nav-links">
+      <a href="#ect">ECT Fit</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-section">
+  <div class="wrap">
+    <div class="hero-badge">Application · Early Career Program · GE Aerospace Dubai · 2026</div>
+    <h1>George<br>Kaimoottil</h1>
+    <div class="hero-role">Engineer · Analyst · Aviation Enthusiast</div>
+    <p class="hero-desc">
+      <strong>Building a world that works</strong> — GE Aerospace's mission statement is one I have already been living.
+      I am a Computer Science &amp; Engineering graduate currently operating inside two live production environments
+      simultaneously across UAE and KSA, delivering under real accountability, with a genuine passion for aviation
+      that goes well beyond an application.
+    </p>
+    <div class="hero-btns">
+      <a href="mailto:georgevjr03@gmail.com" class="btn btn-primary">✉ Get In Touch</a>
+      <a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSIC9GNSA3IDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTIgMCBSIC9NZWRpYUJveCBbIDAgMCA2MTIgNzkyIF0gL1BhcmVudCAxMSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjUgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Db250ZW50cyAxMyAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDExIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTEgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxMCAwIG9iago8PAovQXV0aG9yIChcKGFub255bW91c1wpKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwNDAzMDczNzE5KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwNDAzMDczNzE5KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChcKGFub255bW91c1wpKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNiAwIFIgOCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDM1ODUKPj4Kc3RyZWFtCkdiISNeOTcsRE8oPlwuVD9vJmdHQywoLCNlU0ldVGVDOUh1XTlZTEtLZjpbbDsmR0xNJEJmU14/VSpdVCxYa0BULFtbKiU4XFcrVCQvaVBEXEpPaChNcjEtJTQzQUU7QnVzXV1sblFoIWI4J1Y4LVkxQzYySUYycG85RUNsKSw7MEROSTYkbVQvcGosR2VvMXI/OHVtT0EqM1AyRzsoJ29TXDJnPz9GcjttYWZyK3RyI3RHSVw/cDJDaD5IWCFoNDIwTipoVCRwL1hPTCpobTtHRWZeYEJraWMiVipKI1hHRVZpTF5gJjI1SyElLERMaio9X3A8a1QtMDNmTWMiJiMzT0RxZkJKVUdcLyVFO1Y8ME5MSm1KNlBMZEA/K2QmUGFmOD9mU1IncG5dQzMrQz5VYVwvVVJHLiYiOnIpPmQwbC1MPFNpQWRuYm9kP24kKSslNm1NYERzQSU+LmheJm9IXDxOLDNyW2tyVDYybCFfU1hNLDY1RjJ1aD9FbkYlWF8xM0ZlK0ZbWUZFbmNCR3M9bm9tRmpLWDlaLUdjKUYiIyU8Ok4/PlwiRkwvdDhJYC1dLWNDJVwpU19gR3A1STA0bHMsWEtbYCVbJFVNaiFEc3JfNWJgXTRpSjRGYGcsXl5bPE4hPW8idSNqKzVPM0BpbWNMPkMtKScoL0tGLjBeOjpJXXVuVVpOIipHOCk8LlFZL2FoQTowSE4rK2hETWY9ZFpUcWAoaUZVLEYtOWxZRVtUb3BhMGMvYDZpO045WSckcEMmNj0nQ09lZ1tcUUJgLmExL0FtdWZHOj0pJDxGPEBJVmcxTF1JNz40US1NImI2azhNc09yI0ZYJj9WNFZLT11zLitfIjQ3WiIoZDBgbj0kc1MjWEQtTWImXkZKYmdDJk5sSHA4NzlwUF9MTEdjR0w7TTlNNy5bbzRUQT9YYj5QIUZdKV1UNyUiUF87Pj5KVzBxMlNlcDtVbS8sbGpmTiFrXVlRWzVgRG9sMUhSI3JAMUckUiExOThpZGs8YC9QZGBVWHU8QC0rXTJNbF8kbW10clAqUzI7TUdyQltmO01cVHUwZUVgdGhVJGpGYj5MZWxBVklCLj45VlFKNEQlUzc2ZmwoRVNjKVkrXSVSdW0oKzMkM2tCVGA6Y1xwOzE/QWBFZVJwP1NDUm9GZCItIUBvXC80ckxVVT8ncDhYXSJNMTdsXFFgYSRxbTtZUnAqPTJWNEtdTCNKWC1dMk0jQFs9VypLLTQ7LmFudTBKP1pEZ20kPWo+RD9bWywlSGNfRiQySC0qNyM5KEkoXyNgZjZDaTg3YjFRWmphRStPNnJDNVVfR1xCUWExc2l0M09jZlJnJCpiQk48O2xZQWU0KzBlc0tQVWBIVFcmPlRrYkcvcmM9P0UnW1M5OmohSzB1aisrayYyRClEOHMkNFBhMF9SJGFfOEhVME5XS0xWXTFLRTtIQVBwREdwUTBgPXA2SnRiP2kqUWk6WFpfb1Q3LSMnY1RoJF1URUBbaydEa2MuLSUsIj46MGY3Nl0kSU0yRSFhO0NhJVMucVYzTkJMISw3VCRjPiRdXiI7b2FLKW9QPEtjSj1eUDouKSQ8PExdPUUiQ0xdSUI4OmhbQl5jPU4yMkNAV0Q4PixVX28vSV4hOm4jJi5iX0pvKClORllcMys6KWwrQHEoZDsoZ1luRiI1V21DajVoR0UiKl8pKj8tOW8vQltxY0kiJCZ0cyJLcCxUdUdCIilIXCJFOTc4LGEpMilHKVgoc29WIU04SzJfN1NNaWI8XypEJWkhXCVlPzQhUFErRkdAUDk4R2E+LVYiZz5wMUZkTjZOY09GWDZLclE6Zjw0OkI6IzBuNmRVMzt0MF44bWZeJGtOM100MDFOXllPW1BAKj1uaCdIPUltQVNwOyshYDtpWVpxPVxPdD9NO0opWDhXU18iN2InLExEJUtiUGA+YHJWMGcnSEhwLC8iQiNVR1tDUldqJmFbbT4vUmwrbHMxUStoR1NwSWc1VkpePzhYMWxxJW0rcCFGOVhOT1FiZiFWNydNbXNQKj83XktSVV5lQlpSZVNHK3FEL1hNNitAS3UiNiEwZEpBWHI2aUFnaD1PSmgkSG1KTls1WSRzLSdqTmplVUNaR0JQREBDcCdwKVBkSlxvc3ArNiZjYm81ZV9dM2Q/bi1pV0skJjNAXilJMUlCW2FCSTElQmtCckotQm09OT4waWFbMWhfJCdmQSNfXUQ+XHBAX3UqRm48JWAhZCwtSShmYVw4QFpgaU9pa2hzWUFIIW89R21gQEBRayJAPCkvSTVdajQ7azpKSEN0TzYiSnB1PilTPmwmOmk/SV9nblRnN3B1ZSEyZC05JUM7MlduK2BsW0dnMVM3Jj1MK24xSExsUCxGYkFtMSlgZTdrMl9AZ1Y4MldFJE8oLUw8WCZXI1wnVTswNjlrSDQ9Xj1qcVs6TyRfMXBmP3RzS2w0Zk08dW1hJ1dZMSE5cVRGMlheWiNqYW8+WyhiWCMnb0VgYjRuKE9cIWEva05aKzNGIVhROlg7UVwiP3E6S2UoJzhkJmRoSEhSITpoRiFUP2lnMkF1UmMyMVcqP25uVkNgX2YjIlo5TFRfLCVaXEI7VSU3TyJdPikpYmRuN3JGUmk3SVpgSzouOXRpTVlYOUJCQTFLKCZIdDFeamQ8PGsjbVlTcStIRShATWU1Xi5NUktPWnFpZ0E+Iz9zNlFILzs5cDNuYC1RTjRabFEvX0IzLWFMcWdeWFxkXzVcKmZNW3NdWmwyKlphU2UnKXM9bD5FQT46cEdIUGZeTC1rKj0jMWM3Nis/X2lsRyhFUFVUNS5KYTw7Y0BUcTQib1dhRjVYSUozPUFXRikzIVdsLms9KlRnT1wkQjguXjVgcHBoYmEzc2wwal9BTCZCIzBLdCZhTWtfInJDNU0mVkVoKSRyNipmJFBzQnNAO1gySXVmYURVa3J0JEhRLlcxYDAkVjA7SD9WcWciMjNwKnU/SClXbGA2QT5yNjU3biQ5VnEzPWpeUTZkbEcyI1VJKVlITkRtR1pDbV0nazVldUJgWWY8VSswcjkvYFgraSkhPiVcLy1YQENrJWFQJl5JQUYmbjpiVzxvWE0jYG00ZFtpY29xQzlgUi9gaF5FTj9kPGRDVCY6LGZiWHFHPjlANyxALjI0RWY6Pj82NGBtcyhwZmVQWk87WFI4L2cwckxYZ2E9Q09gaFVuTSpecU0+NVlwM3RcJEJjMC04KT9WZEJyJEcoczpGSkNRQzFIJFA8Rj0pcWpKNS1YPSdEOiMkO05cciohNTZAOjpfPkowNWMjPFJFVG5TOkRbQ2Y7bjRGb0I3JU46WWRpUixJSCdYRDxqM2wtKiFfME5gRGBIWiY5ZF1CaTBnN2Y8NFUvWy1EK2YmWVxfUjdWVUAmUUJoRmZnXEFAdGA6UEJmTSQ2bTJRSlEtNjxMLWVFM0AuVCtkWUU7UDphMyghcT9mLUAsZW00ayFkJUszTlBZRCMqMTNcTygrLDcxJVZII3NuKVZFOiRqUk4yOmdLalxFaydISSUyPE01JlZqVSNjRCk6aFNbLk1EdFwoVkBTOWJYIWs4QkMma1ojJ1JTXFM4ZV1MInUuXTlTOmg0NzhxOFloUytKTGsmbzBQJlI+ITE8P0JpaD9lVDVjM2c3b20nSmRlVFsuKGUpSjlLaD5BNWg+XkNGQGxdNiNrPjs/UlwnJEBgPmBLZHQxIz06ZWU6Rks3ODIsJjJqak1wOHEsZFVRNjc9K1pSX1ZYXnE+Mi42MkY+QD5nc0U1S3E0LEA0XjRkSTY4XE9fPEJSRm9MLmhBLU5AaDZNS15rLiM4LloocVBKOSdWaXVCSnImdEBtJjErN1dKVCFGcTg+SVBmYU80ZFtHKzNuPjNPY2opIyYxSjNObENBOmBTJCNZaV4sYWEoNUNKaiUmOnQ3KkRDbmdGLT9ZOjtbI0kqVz1JP3JKJWMjaSRwPC81IWdFKUJQYT01MGxSKUVAalBLVlljSypaNnBWLGZKXSxpO2QqUikhNnFNMiFHWExFRyhIdWNOI2htKGtmbDFvXWVzIkhPKzA6bCJdU1tBK3FjU05UYDBRNXIvSFtcSE9uWG5lNkBmSzNmNi8/NjNeLHRrK1doIkEuXSM5UG0vcGZecFRxUUJmVElNM2pmbzxYMWhiK3VWXXJTTiJZSiVRWnI4JmNLRzhBYHBnYjBsRFVbK1kibE9XWC0jRlpXMy1lS0dDXW86ZEZtOSZlNz5QdHNma0c5RnRdVyM+UjBtUHBPOzYmdVBCYGgzMzdNTVttUl9oP0JNbnJqYWU/USc0RCU7WmEvYC5ZTDVBS11IOSpQL1Q9OC0oR2lvYVA8cjNjSj1eUmBtM0Q+QFxYQWNlOSU4T1dNLjxFNzhnOiZkVCMyRSw4Wm1aWjc5JSFPaFhtU1BwdGgpZ1RsWj9IIkBpQj9LTmNrajA4SFBLKzhCPExoKW1ZX0Q9ZitmM1JiUkJTJU0hRS4wN2lKbmVbcjFrSCMyVEJsJmZHUTFUQC4kPGBfPW5OPTZNaiYjOzZoVm0/XyllQ0k6OjhFVmhDV10nPmQuclo8I0UzbW8hbUshc0ZoLD5dN1pSPmJsamRlPXM+bWdbZD1APyVoK0NWUTBTNzk6JFcvMk1LX29pcG5JJ0RNMUFJIVQsKk8ySUlKSGhqUUUhXSMoRiFvZWNdTjFQVE5iaHJDYFJrQmFmajFtcjVrJjlFKVFILkk8LVJhZjZOYSM5TzJeZXJZb21iNilQN1J+PmVuZHN0cmVhbQplbmRvYmoKMTMgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTI3MQo+PgpzdHJlYW0KR2F0PSlnTiklLCY6Ti8zbHIwcCs+X1tIYkd1SjY2PFozP0dgTW9ha0lYc2FUNnFtXmkhKHRpIkc2KDgqWGAhTXUsPnFiSF00Xm0pKl8kXyMyZmAhUiFJVXAqX2NbKz4lK1B1YjFlPT46JElgYlpFdElfX1ZLbCEnPz1eUGRYZUUpJGVfa0MjRjlnaT1hNyxHaixJbUAlUilWRHI8RyotPGAudFo5OG8lTnEmOCM/UmklPCFxI2spPUFQclY8Y2lNVz5YWyI0XGBtMVwwVEhjJFFBLjsrNWZHUiUwUGlkcm8oYFRmVGNJZldOYDNsY3FxKWdhZThpXVtwTGlNXTlca0JBN2Y6J0FkbzJWYXMoT0BzdCc5JT1Oa1YjVkg3YUIjSGVuQExOM2xxJDsqYCpqWUFgLFVoM2JfOkZFKlplQWVVXSYyXjYkPmovSltuV0AyOCpKUTdpZiZoV09RWlJyVVUxSSVDOGtbQyNNRDBYRFAzRklkTCVUIl4xPlxSaVQuXyYyRXMhREslTl05RDlMaTQpR2hHNChYa2FgKmpWNXBdSjsqPDVyJllgMypJPVpDLDlCQjYvR2BMQyRuNjAwLShBZGBUOW5cOmMlMj1FSipJPU9JLW9jbTxcTyg3KCRyLzBjaTw1OSc7UztNTyl0T1JzR0ReO0BQTzNuSVZyUFYoXEskNXRNQDJ0LFhdQ0o2MF0pY2UmXUonKHMnLDNII2NjN2Q1RS5sXG5rNlAvOSI+YVpaL1NrLStzYiJbRD9wSnU2U2AnUCVVcicrIyRqIiZqWWdUNiEhRVNCZDtNSjVRMEA+X2ZvL21xcSYjZjxiZW9eVFhJQjlSJz9mMkNHaTddckEramM6ZUZSRy1mSSRlTHVybUB1R1hJSC4nL0QvbypoKztnKnQvMWkibk90ODRhI1lOO3Q5XT46LjVlKy1AQTVScyE2PjBnLE80IU9ea1ZaJXQuKT5zUldAcUA5JEY/SlovKi1aKSxeKWtBcidaWzxRZjdXNVRDQCs1ajY+K2dxO2xpVkk7bz06ZT50bl1wLy1gOC9oX20tSTRlWiIqa2Y7K3EzLk11STRjK3IvZi1KRF5QK3JmLVY5L09ELi4rQUBTNW9DVSROUikqUzkhUC5TZjE1KC1RU08ub1pZWztSSkJMTClCZ148cjM9U0daJXBCQz1vOTdpQS0kaS9vJUg0bHNBc2MjJFc4WyheW1ZKa2ciTk5mTGJqZWNwNWdLUz4hbjk/dCZVT0c0Nz08LTlMYmMkKU9wRGpyZnJtIiZVTChxcTlgXyQ4O21nSV1eW2xmTUpJKClWLk5gJ051PDNQJFRzJihtSE5zMGtfZkBwLWJxdVdIU2olN283WFZZImI5bThiP0xsQnBha01iYjg1NkptJksxLVBkRDJMSFdOWTc6NGRKYE9gLWpRJF07UyVQIT8iYis4KWJDVVJpIiZaNEFlZ15FNUVOLFVdYWRBK188VShfOjwlVm8zP10/S1w+SC8ibEMqPmFkUDc2cV1FOFI9QXUyTkRvW3BDOEhIWi9KPDQlYEBOMi9wPUhHU24rJ2ArPDBgVVRhZkNPLUIpaG4vc250LzRpcCVFRTBPUzotdGdoOyc9KUZNLWU1S0E9RGZyWUppLm9lKVJeKlRpLkc/VGguN0pfIWhcLSRnOmg4WCRfRTptJS9wSG49RTlFfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxNAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEzMiAwMDAwMCBuIAowMDAwMDAwMjM5IDAwMDAwIG4gCjAwMDAwMDAzNTEgMDAwMDAgbiAKMDAwMDAwMDQ2NiAwMDAwMCBuIAowMDAwMDAwNTQ5IDAwMDAwIG4gCjAwMDAwMDA3NDQgMDAwMDAgbiAKMDAwMDAwMDg2MyAwMDAwMCBuIAowMDAwMDAxMDU4IDAwMDAwIG4gCjAwMDAwMDExMjcgMDAwMDAgbiAKMDAwMDAwMTQwOCAwMDAwMCBuIAowMDAwMDAxNDc0IDAwMDAwIG4gCjAwMDAwMDUxNTEgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NmU5ZDk5ZGUyODNkMzU4NjQ3NmRkM2JjOGI3NTQwZGU+PDZlOWQ5OWRlMjgzZDM1ODY0NzZkZDNiYzhiNzU0MGRlPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyAxMCAwIFIKL1Jvb3QgOSAwIFIKL1NpemUgMTQKPj4Kc3RhcnR4cmVmCjY1MTQKJSVFT0YK" download="George_Kaimoottil_GEAerospace_Resume.pdf" class="btn btn-outline" id="resume-dl">↓ Resume PDF</a>
+      <a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0NvbnRlbnRzIDExIDAgUiAvTWVkaWFCb3ggWyAwIDAgNjEyIDc5MiBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MDMwNzM4MDArMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MDMwNzM4MDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDUgMCBSIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyMzE2Cj4+CnN0cmVhbQpHYXQ9K2dOTVZjJ24sZ1hTPlhBREE8cyRpPkZzaEw8KEgyc1o4NU9ubnJPWkw0SF44PiI6Im9RWCdfSi5KPERNOzFUa009OFxCVDpdKFxCcjY4OlpccyI4JlxJazlqUXMlRmg0QnQ5cmBNX1xJYlYic1RAYj0wal9TQWBlaD9Ya1ktZUw4XnRhYCdSRFApXEpTUGJONzRPLz5rKGxPMChQTm4uWDpMPzRYdERgSmgiXTliSkpnV3FnInFVYkUiZSpaT0NcYlByJD41Z2gyXkglQGlpY0Y3KTRBMSIoa3EjU0FAdT8kP08ubjFzOVhFW2NZSlkjZnIkRjdDTEZcdTYqM1dOMDIvaU5BbmFPU0EvUyNTMldpIlwmblYiV0s5YkpBYDFgSzE9KkA0anVxR1deZzNNOmsvY2JvUlFZLjllNjE+UTAuRDdGaSZDWm4iMkxjO1csOUchLS4sSmgyK0dDVEYnKkMmRmQyI2NJJjEtRCxkVzFzL2pjJlJ1cXA+cWsza2pYJ1I+aTJcLS0jaXA6WU0rLSJBT1U9J05vLm8zSCNhYVdGUSwlU09CcnEpSWhhIlByb1FPS0hobmpBWl9mZ2RlbHBTcVpkYzlgZHVtL3U3TUtrNUojOGQsTCZsczZaVzxxPCJlVlJLZ0VETnFtaylJNmAkVEk3ZmF1K3UvRy9QcCNOJ11xOW9kbyEzI0t0bkxCdDA0RV50dCFpY0JUVk5WJ1JqaFxnYUo1SmZOIj10KjA4ZVo5W2RoKyNlWU5mQj0oMHQ7KTNdKE8pR2F1J1IuMCVJKmJBLnVTSmRPNXRCUEw4Iyc/Zm5BKDh0ZFFrIVJbLTJFW0EyciU7QF8rQVBHUyUzJGwxRkM1JnEiR0QwNUk3VmlzLiZIRyVRX0JNZ2cmV1dnU0tPZVMnYV5mVVFTPzRVKUJmOF51V1Y+NGA8SGEoU1FGUFU/WGRZW3RDV09SOFkhcDcuMVkkcFNLQUteXTppLjonO0ZRNkJRNHJPXUcwbCwmXVZnO087IWNALyg/TSpnLz0rJiwtKDdUaChvJDFbPVkiJUloMzZNMmI7SENZMWkhOWJsODAjSm1MI3BPQ1k+QCIiIjc6TDRYImEyRkM/UycsLGtPOUgiOiNxLScyQShVSEBAaV8yNlc2LFwsbVttP2V0aGU0OUU+TyVXWmYzX0pFX0RHVUhtVl4vWjomUD9wWT9PM29UZE40Q2g0XzFaJVhHT1kjZ0wzIWQndC9ySDFONUY1Wj47OScyMGchXVFcXWhhQDdiPU8uSCU3bCdlWG8zK1VzRGhVUSw/c1UmYDdEaDJALiJySW1FQXJQMDFPJS1VJmsvOSVgVV4yJHJMbTprZ2ZpW0JQcU4vIycsbz1jK0E2JjQ1a1Q1V3UmQU0hcnUhWWUhQjRbdURPVzdxP2JVJm1GITRsc25JSypLT2ZGRF43dU1kZiU0PicyREs6PkRVNGRqNF9GLksrM1YiLz87OyhEOyEvUSN0aFpgdWtSc1s6aTVbPl5DOiE+T2ByJ19AIVhgNFtYXUBHYl84Ty5DVUU+U2RsOiZFQClWL1pGVmtzZnFTP2Q/SEltWERSIzdMP0MuQ15UPVw4YGFNRmZNKFQ/Y11OKFxpWUBaQmBSZCpnJjw2IzNXZ2pnLlkkYV9OMGhSL21ISk1scjpkWFtPajJGPTppLEJrWSJ1P24+OGVxOWBOOlNbOWVYYz9BQzlDcTgxVGhDR2dIMm0uIjFOb04pajgpPm1gRW1dL2FcSSpRSzBjcmcvTCQvc0JeQTokWE4yMClAUSQsRVBaSCFeLmRTPiRdUFxcMlA0Zj9qWy1dOl9tQVllLi8rO3E9Xz00Wj9HRmZibDwkcSdlZGRLQC5RT147KHFlJ0JzZExRMFNAI00hN0NTNGtFWWEnZ2doJCNuWW8pUEVlUzUuJmBBRGpAPm1Kc1E8OnFWb1hPSWsxU0g1O05kMy8yOG5KQSMyUUlbUHFXVjtbTCFlaFJfNFoxQysnWUU+Q1RWVmZvMDFQXkYpZk9aUCRTKFFFMTRUIj04Yl9HLCQ7L05bQCNrbyQvXnAzKScxR09QT19PM1lQPzVVWFoxalFcLjciYyYmYVo0MjRoPEdILmRwLyQ3Xy8qaUNDJUVBRz44TlE/QDZBSUVCZmZMTGZWY3JhMywvQ15xVmQoaSkjN1NYUiQzJil0cl1rIjxmckdQTDM/allzUl8wIV9vLjIhMTkpPmRFJiZuNF1MLWUhR2c3dSNvYmMxPDZSIlM+QG9IOHI8WFQxJG9NJCdoS2BcLXBeb2RMLCNITlQiMWVpUjtiUy1wdWlRcGFONyVIRkZLcCFfZF4pKzI2QTtbOVJtSlpCOFk1WTE+OE9IMkhtQ20lKUhOLS02bDhQIS0jWipHdUZqK3MlR3BnR1NQZjUzPCdDWD1JbUhBRCEiInVpUUo3Pzk6X0VjX1YvYD9XJU4ybz1CNlsoZDJWWCdNbU5fIlxyNmlfUkZFTEojLj8nUD5GQ2dMNj1AajJuNUFqQCtkTCZhQE9bb0J0WjpxVF4lbFJFcD1EQCZyRlYmOVc+UGVWWUBlcTVCNktEJXNlTXFPLClEKT4rV20sSmI2KFd0NDtJN1g2aGw8IT8lRFdhYEQ0ZHBXN0NQbEEydDtIOXNZQFlIOkc/P19jMjh0U0YnKVEvZUhBLmpePT5IVXBFcDE0Sjs+b1s5WWUhY2E5OzU5NyhAMShcRDBaZnNRWWAjcG5GKltsPXIyI1YybFpJa2lTW3RFJlhfSF9rbz1fQVpSZGJsRT5uQ1dBNCE4QCNMJFMiOUY2Y0hbVThtcGIpaD1qUi0kSU0yNGBdMUAhRmJBW0ZeRm5HV0VNNT8qL05GSDdSJ3VAY1FSKiVMXkEhcmlBViQkUkQiZiZrdVsqYi0wJjxbKEJoa05TJVlrLShqPWlWLGQhYlZHWCRAaWNzKy4tI0YnJEprPiVIcENjMV0rL0lzTWNlX1ZIXVZgSkBYMVEhT1dnYnBgaiksO15BYzI2SVRPYmFlYl1KKklBISwkOD1NckoxNC1RamhkKUQ/YXMyTTBTV1EwLF9XRlJeXy5JMUwmfj5lbmRzdHJlYW0KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDU0MAo+PgpzdHJlYW0KR2F0JV44VDM/OyY7QlRMKCU3TUoiajlta0RxdE4mM0AnYDshXyJfcjlIK0RJLGE9aDlzMVk4SVkpc1YuOGNnMiZFU2BZRzMhLFZJUihjUSZIbitbY1J0LVNLMlw7RWxQaDVcNkFsImdzREhiPSpYRGk5UDopUSJHNCMhOFRZZEFeL0kjYlNZODRhZj8nZi44LT1ka0VLOzErVkItdDZENydeR1kvMl5mYkVeKV5wczFnXmY4YThfKC1uMEVbVUJQc1BNS2VAM0VJXVIjLUZpK2RWPS5tKixUUTZuYDIlOzdhWGpjUFdXXWpESC1gRUssZ0JtYFNPTFkua0QtIW9SPFMtLzg7WUhJNiQ1YThWKjJGMkNRI3FnUWwnc2MjOUoyL19yMi0rRGFYNC1DLChHOTtySzxIY2tBWVgxWzhVbEQ5dTM5QTIyVzIsUHA3Kz1XNihUMEw1SyJxVm09Lj9PXjxzQnBzRVRgNEsyU3NqaHFoK1FyYUs8RExgK0FZR0ItM0hqay42IileSFpGSyZEPyYiSmw1KUQyS2pmKT9DPFM2dDguPCpgXSVRcWJOJk8/LmNHSUctZ29aInFaOThgTnIrYWNWND1gLSRJKSdOMkVzPEZbIytJNldDXlQyZ2clbS04JDBMMlBWcHF0JDdbLyo6cStPLiUvPyhBSmx0JjJ1PkYmKlpZPDpFVDpFMUFgc3NwJzloVWJpL34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTIKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDIxOSAwMDAwMCBuIAowMDAwMDAwMzMxIDAwMDAwIG4gCjAwMDAwMDA0NDYgMDAwMDAgbiAKMDAwMDAwMDY0MCAwMDAwMCBuIAowMDAwMDAwODM0IDAwMDAwIG4gCjAwMDAwMDA5MDIgMDAwMDAgbiAKMDAwMDAwMTE4MiAwMDAwMCBuIAowMDAwMDAxMjQ3IDAwMDAwIG4gCjAwMDAwMDM2NTUgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YWYwZDczMzEyYTUyMjExNTFmNDRkMDgyNWQzYzY5Mzc+PGFmMGQ3MzMxMmE1MjIxMTUxZjQ0ZDA4MjVkM2M2OTM3Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA4IDAgUgovUm9vdCA3IDAgUgovU2l6ZSAxMgo+PgpzdGFydHhyZWYKNDI4NgolJUVPRgo=" download="George_Kaimoottil_GEAerospace_CoverLetter.pdf" class="btn btn-outline" id="cover-dl">↓ Cover Letter PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stat-cell">
+      <span class="stat-num">7×</span>
+      <span class="stat-lbl">Pipeline Performance Gain</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">500+</span>
+      <span class="stat-lbl">Live Records · Zero Disruption</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">2</span>
+      <span class="stat-lbl">Simultaneous Production Systems · UAE & KSA</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">5</span>
+      <span class="stat-lbl">Organisations Across 3 Countries</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">∞</span>
+      <span class="stat-lbl">Passion for Aviation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ECT FIT -->
+<div class="wrap">
+  <section id="ect">
+    <div class="sec-label">ECT Rotational Alignment</div>
+    <h2>Ready for Every<br><em>Function on the Rotation</em></h2>
+    <p class="sub-desc">GE Aerospace's ECT program spans four functions. Here is where my experience already maps — not as future potential, but as demonstrated track record.</p>
+
+    <div class="ect-grid">
+      <div class="ect-card">
+        <div class="ect-function">Sales & Marketing</div>
+        <div class="ect-title">Data-driven customer storytelling</div>
+        <div class="ect-desc">At Reach Group I build PowerPoint deliverables for senior stakeholders, translating complex pipeline data into <strong>clear, concise strategic narratives</strong>. I understand how to frame technical trade-offs for commercial audiences.</div>
+      </div>
+      <div class="ect-card">
+        <div class="ect-function">Customer Support</div>
+        <div class="ect-title">Independent, reliable delivery under pressure</div>
+        <div class="ect-desc">Rebuilt a live government system from failure — sole engineer, 500+ records, zero disruption in six weeks. That is the <strong>accountable, client-first problem-solving</strong> that excellent customer support demands.</div>
+      </div>
+      <div class="ect-card">
+        <div class="ect-function">Engineering</div>
+        <div class="ect-title">Systems thinking at production scale</div>
+        <div class="ect-desc">End-to-end ML pipelines, data architecture, and cloud infrastructure (AWS Certified) — I approach engineering problems by <strong>questioning assumptions and re-architecting</strong> for performance, not patching symptoms.</div>
+      </div>
+      <div class="ect-card">
+        <div class="ect-function">MRO Operations</div>
+        <div class="ect-title">Operational rigour & process documentation</div>
+        <div class="ect-desc">Authored monitoring runbooks and procedural documentation for mission-critical production systems. The same <strong>attention to operational detail and process integrity</strong> that MRO functions require.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PASSION BLOCK -->
+<div class="passion-block">
+  <div class="wrap">
+    <h3>Aviation isn't just a career choice.<br><em>It's the industry I chose to study.</em></h3>
+    <p>
+      Independently and alongside my engineering work, I have studied <strong>aircraft leasing economics</strong>, MRO cost structures, and narrowbody vs. widebody engine market dynamics — including GE's LEAP and GE9X programmes. I understand the difference between an airline customer and an aircraft lessor and why that distinction matters to GE Aerospace's commercial teams. I follow fleet decisions, order announcements, and ICAO regulatory developments because I find them genuinely compelling. GE Aerospace's scale — engines on aircraft in every major market globally — is the environment where I want to build that passion into professional expertise over the 24-month ECT program.
+    </p>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="wrap">
+  <section id="experience">
+    <div class="sec-label">Professional Track Record</div>
+    <h2>Experience That<br><em>Maps to the ECT Program</em></h2>
+
+    <div class="exp-list">
+
+      <div class="exp-item fulltime">
+        <div class="exp-role">Technical Staff Member — Commercial Client Operations</div>
+        <div class="exp-meta">
+          <span class="co">Reach Group · Dubai, UAE</span>
+          <span>May 2025 – Present</span>
+          <span class="type ft">Full-Time</span>
+        </div>
+        <ul class="exp-buls">
+          <li>Delivered <strong>7× system performance gain</strong> for a UAE government client through pipeline re-architecture; reduced reporting overhead by 40% — analytical impact that directly mirrors GE Aerospace's data-driven customer engagement model.</li>
+          <li>Built PowerPoint stakeholder presentations and Excel analytical workbooks for senior client reviews — the exact Microsoft Office proficiency the ECT role requires.</li>
+          <li>Managed simultaneous enterprise client systems in UAE and Saudi Arabia; translated complex technical findings into <strong>clear, concise management recommendations</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item fulltime">
+        <div class="exp-role">Critical Systems Support Engineer</div>
+        <div class="exp-meta">
+          <span class="co">Emdad Human Resources Company · Riyadh, KSA (Remote)</span>
+          <span>Oct 2024 – Present</span>
+          <span class="type ft">Full-Time</span>
+        </div>
+        <ul class="exp-buls">
+          <li><strong>Sole engineer on a live government system failure</strong>: diagnosed root cause, reconciled 500+ active records, and completed a full rebuild with zero service disruption in six weeks — demonstrating the independent reliability and accountability the ECT program demands.</li>
+          <li>Authored monitoring runbooks and process documentation; established alerting frameworks for mission-critical systems — operational rigour directly applicable to MRO function rotation.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">AI Systems Engineer Intern</div>
+        <div class="exp-meta">
+          <span class="co">Maura · MIT-Founded AI Startup · UAE</span>
+          <span>Jun 2024 – Apr 2025</span>
+          <span class="type">Internship</span>
+        </div>
+        <ul class="exp-buls">
+          <li>Built and deployed end-to-end ML pipelines from feature extraction through evaluation; <strong>operated with direct accountability to US-headquartered leadership</strong> — same autonomy and delivery rigour the ECT program expects as trainees assume greater responsibilities over 24 months.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">iOS Developer Intern</div>
+        <div class="exp-meta">
+          <span class="co">Chamberly · UAE</span>
+          <span>Aug 2023 – Jun 2024</span>
+          <span class="type">Internship</span>
+        </div>
+        <ul class="exp-buls">
+          <li>Worked cross-functionally across engineering, design, and product teams to ship production ML-integrated iOS SDK — building the multi-function collaboration skills central to GE Aerospace's rotational ECT structure.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Android Developer Intern</div>
+        <div class="exp-meta">
+          <span class="co">Linumiz · India</span>
+          <span>Jan 2023 – Jun 2023</span>
+          <span class="type">Internship</span>
+        </div>
+        <ul class="exp-buls">
+          <li>Built BLE-connected Android application and Alexa NLP voice skill; defined JSON schema for device communication — early exposure to structured data contracts and cross-platform engineering.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<div style="background: var(--bg2); padding: 72px 0;">
+  <div class="wrap">
+    <section id="skills" style="padding: 0;">
+      <div class="sec-label">Capabilities</div>
+      <h2>Skills That Match<br><em>Every ECT Requirement</em></h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-tag">ECT Essential</div>
+          <div class="skill-name">Microsoft Office Suite</div>
+          <div class="skill-items">Excel · Advanced pivot analysis, reconciliation workbooks, quantitative modelling<br>PowerPoint · Stakeholder decks, data storytelling, executive summaries<br>Word · Technical documentation, runbooks, process guides</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-tag">Analytical</div>
+          <div class="skill-name">Quantitative Data Analysis</div>
+          <div class="skill-items">Multi-source data synthesis · Root-cause investigation · Anomaly detection · Performance benchmarking · Statistical evaluation · Report preparation</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-tag">Engineering</div>
+          <div class="skill-name">Technical Depth</div>
+          <div class="skill-items">Python (Pandas, NumPy, ML) · SQL · AWS Certified Cloud Practitioner · Systems architecture · Data pipeline design · Production deployment</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-tag">Communication</div>
+          <div class="skill-name">Stakeholder Communication</div>
+          <div class="skill-items">Technical-to-non-technical translation · Cross-cultural collaboration · Clear, concise messaging · Executive presentation · Written documentation</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-tag">Aviation Knowledge</div>
+          <div class="skill-name">Aviation Industry Self-Study</div>
+          <div class="skill-items">Aircraft leasing business models · MRO economics · LEAP & GE9X engine programmes · Airline vs. lessor commercial dynamics · Fleet planning · ICAO regulatory framework</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-tag">ECT Mindset</div>
+          <div class="skill-name">Learning & Self-Teaching</div>
+          <div class="skill-items">Selected: Oxford ML Summer School · Harvard HPAIR Conference · NIT Trichy Research · NCM Advanced Mathematics · AWS self-certified · Aviation self-study — learning is not assigned, it is chosen</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CREDENTIALS -->
+<div class="wrap">
+  <section id="credentials">
+    <div class="sec-label">Education & Credentials</div>
+    <h2>Selected By<br><em>Institutions That Don't Select Everyone</em></h2>
+
+    <div class="cred-grid">
+      <div class="cred-card">
+        <div class="cred-inst">Indian Institute of Information Technology Kottayam</div>
+        <div class="cred-name">B.Tech · Computer Science & Engineering</div>
+        <div class="cred-year">2021–2025 · Accredited Engineering Degree<br><span style="font-size:11px;color:#8BA0B8">Data Structures · Algorithms · Probability & Statistics · Systems Design · Mathematical Modelling</span></div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-inst">Amazon Web Services</div>
+        <div class="cred-name">AWS Certified Cloud Practitioner</div>
+        <div class="cred-year">Feb 2024 · Active · Cloud infrastructure & data architecture</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-inst">University of Oxford · OxML</div>
+        <div class="cred-name">ML Summer School 2025</div>
+        <div class="cred-year">Accepted Delegate · ML Fundamentals + Generative AI</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-inst">Harvard University · HPAIR</div>
+        <div class="cred-name">Virtual Harvard Conference 2025</div>
+        <div class="cred-year">Selected Delegate · Global Trade & Industry Transitions</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-inst">NIT Trichy · Dr. M. Sridevi</div>
+        <div class="cred-name">Summer Research Internship</div>
+        <div class="cred-year">2024 · Computer Vision & Image Processing · Faculty-supervised</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-inst">National Centre for Mathematics · India</div>
+        <div class="cred-name">Advanced Mathematics Programme</div>
+        <div class="cred-year">2024 · Selected Applicant alongside PhD-level peers</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GE VISION ALIGNMENT -->
+<div style="background: var(--bg2); padding: 72px 0;">
+  <div class="wrap">
+    <section style="padding: 0;">
+      <div class="sec-label">Values Alignment</div>
+      <h2>Why GE Aerospace,<br><em>Why This Program, Why Now.</em></h2>
+      <p class="sub-desc">"Building a world that works starts here." — I did not choose GE Aerospace because it is a prestigious name. I chose it because its mission statement describes the kind of engineering impact I want to have.</p>
+
+      <div class="vision-grid">
+        <div class="vision-card">
+          <div class="vision-icon">🔬</div>
+          <div class="vision-title">Questioning Assumptions</div>
+          <div class="vision-desc">When I inherited a failing government system, I didn't patch it — I questioned the architecture and rebuilt it. GE Aerospace's culture of breaking boundaries is the environment where that instinct is an asset.</div>
+        </div>
+        <div class="vision-card">
+          <div class="vision-icon">🌐</div>
+          <div class="vision-title">Cross-Cultural Collaboration</div>
+          <div class="vision-desc">I currently work across UAE and Saudi Arabia simultaneously, managing client relationships across different cultural and regulatory contexts. GE Aerospace's global footprint is a natural extension of how I already work.</div>
+        </div>
+        <div class="vision-card">
+          <div class="vision-icon">📈</div>
+          <div class="vision-title">Accepting Greater Responsibility</div>
+          <div class="vision-desc">The ECT program progressively increases responsibility — that matches exactly how I have operated. I did not wait to be given ownership; I took it. At Emdad, I became the sole engineer on a critical system by delivering when it mattered.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-band">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <h3>Ready for Lift-Off.</h3>
+      <p>Dubai-based · Own UAE Visa · Available Immediately</p>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-lbl">Email</div>
+        <div class="contact-val"><a href="mailto:georgevjr03@gmail.com">georgevjr03@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Phone</div>
+        <div class="contact-val">+971 50 938 2514</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">GitHub</div>
+        <div class="contact-val"><a href="https://github.com/georgevjr03" target="_blank">github.com/georgevjr03</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><span>George Varughese Kaimoottil</span> · Early Career Program Application · GE Aerospace Dubai · 2026</p>
+</footer>
+
+</body>
+</html>
